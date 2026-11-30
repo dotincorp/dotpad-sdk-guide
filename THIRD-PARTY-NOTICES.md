@@ -4,7 +4,7 @@ The DotPad SDK includes the third-party open source components listed below. Eac
 
 When you distribute your application together with the DotPad SDK, include the notices for the components in the SDK release you ship.
 
-Release archives under `*/download/` do not include these notices, except `lib/LICENSES/liblouis-LGPL-2.1.txt` in the Web SDK 3.0.2 and 3.0.3 archives. If you redistribute the SDK, copy [LICENSE-SDK.md](LICENSE-SDK.md), this file and the license texts for the components you ship from [LICENSES](LICENSES).
+Release archives under `*/download/` do not include these notices, except `lib/LICENSES/liblouis-LGPL-2.1.txt` in the Web SDK 3.0.2 and 3.0.3 archives, and `LICENSE-SDK.md`, this file and `LICENSES/` in the iOS SDK 2.4.0 archive. If you redistribute the SDK, copy [LICENSE-SDK.md](LICENSE-SDK.md), this file and the license texts for the components you ship from [LICENSES](LICENSES).
 
 ## Summary
 
@@ -17,6 +17,11 @@ Release archives under `*/download/` do not include these notices, except `lib/L
 | [JsonCpp](#jsoncpp) | MIT (or Public Domain) | Windows 1.0.0 – 1.4.0, 3.0.0 |
 | [BluetoothKit](#bluetoothkit) | MIT | iOS (all versions) |
 | [usb-serial-for-android](#usb-serial-for-android) | MIT | Android 2.0.0+ |
+| [Sudachi](#sudachi) | Apache-2.0 | iOS 2.4.0+ |
+| [Rust crates used by Sudachi](#rust-crates-used-by-sudachi) | MIT, Apache-2.0, ISC | iOS 2.4.0+ |
+| [cJSON](#cjson) | MIT | iOS 2.4.0+ |
+| [Unicode data](#unicode-data) | Unicode License v3 | iOS 2.4.0+ |
+| [English hyphenation patterns](#english-hyphenation-patterns) | BSD-style / TeX permissive notices | iOS 2.4.0+ |
 
 ---
 
@@ -43,6 +48,7 @@ and the liblouis contributors
 | Android | 3.0.0 – 3.0.2 | 3.32.0 | Shared library (`jni/<abi>/liblouis.so`) |
 | Android | 3.0.3 | 3.27.0 | Shared library (`jni/<abi>/liblouis.so`) |
 | iOS | 2.1.0 – 2.3.2 | 3.26.0 | Linked into `DotPadFrameworks` |
+| iOS | 2.4.0 | 3.39.0 | Separate dynamic framework (`liblouis.xcframework`) — iOS, Mac Catalyst and macOS |
 
 The source code of each liblouis version is available from the upstream repository at the matching tag, for example https://github.com/liblouis/liblouis/tree/v3.38.0.
 
@@ -52,7 +58,7 @@ Under the LGPL, you may replace the bundled liblouis with a modified version:
 
 - **Android**: replace `jni/<abi>/liblouis.so` in the `.aar`.
 - **Windows**: replace `liblouis.dll` next to your executable.
-- **iOS**: liblouis is statically linked into `DotPadFrameworks` in iOS SDK 2.1.0 – 2.3.2, so it cannot be replaced separately.
+- **iOS**: liblouis is statically linked into `DotPadFrameworks` in iOS SDK 2.1.0 – 2.3.2, so it cannot be replaced separately. From iOS SDK 2.4.0, replace `liblouis.xcframework` with your own build of the same name.
 - **Web**: rebuild the WebAssembly module with the wrapper source and build script in `Web/3.0.2/lib/liblouis-web/` (also included in the Web SDK 3.0.3 release archive).
 
 ## liblouis translation tables
@@ -64,7 +70,7 @@ The braille translation tables shipped with the SDK (`tables/`, `tables.zip`, `a
 - Tables supplied by ViewPlus Technologies, Inc.; hyphenation tables are those used in TeX and OpenOffice.
 - Each table file states its own copyright holders and license in its header.
 
-The following LGPL-3.0-or-later tables, and aliases that include them, are in the SDK releases:
+The following LGPL-3.0-or-later tables, and aliases that include them, are in the SDK releases (iOS 2.4.0 includes none of them):
 
 | SDK releases | Tables |
 |---|---|
@@ -126,6 +132,92 @@ Copyright (c) 2015 Rasmus Taulborg Hummelmose - https://github.com/rasmusth
 ```
 Copyright (c) 2011-2013 Google Inc.
 Copyright (c) 2013 Mike Wakerly
+```
+
+## Sudachi
+
+- Project: https://github.com/WorksApplications/sudachi.rs
+- Used in: iOS SDK 2.4.0+ (statically linked into `DotPadFrameworks`), Japanese morphological analysis for braille translation. The configuration files `sudachi.json`, `char.def`, `unk.def` and `rewrite.def` are in the framework's `sudachi/` resources.
+- Version: 0.6.12-a1
+- License: Apache License 2.0 — [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt)
+
+```
+Copyright (c) 2021 Works Applications Co., Ltd.
+```
+
+The Sudachi system dictionary (`system.dic`) is not included in the SDK. Apps that download it with `JapaneseDictionary` must follow the dictionary's own license.
+
+## Rust crates used by Sudachi
+
+Statically linked into `DotPadFrameworks` in iOS SDK 2.4.0+ together with Sudachi. Where a crate offers a choice of licenses, the DotPad SDK uses it under the license in the **Used under** column. The copyright notices of the crates used under MIT are in [LICENSES/Rust-crates-MIT.txt](LICENSES/Rust-crates-MIT.txt).
+
+| Crate | Version | License | Used under |
+|---|---|---|---|
+| aho-corasick | 1.1.5 | Unlicense OR MIT | MIT |
+| bit-set | 0.5.3 | MIT / Apache-2.0 | MIT |
+| bit-vec | 0.6.3 | MIT / Apache-2.0 | MIT |
+| bitflags | 2.13.1 | MIT OR Apache-2.0 | MIT |
+| cfg-if | 1.0.4 | MIT OR Apache-2.0 | MIT |
+| csv | 1.4.0 | Unlicense / MIT | MIT |
+| csv-core | 0.1.13 | Unlicense / MIT | MIT |
+| either | 1.17.0 | MIT OR Apache-2.0 | MIT |
+| equivalent | 1.0.2 | Apache-2.0 OR MIT | MIT |
+| fancy-regex | 0.13.0 | MIT | MIT |
+| hashbrown | 0.17.1 | MIT OR Apache-2.0 | MIT |
+| indexmap | 2.14.0 | Apache-2.0 OR MIT | MIT |
+| itertools | 0.13.0 | MIT OR Apache-2.0 | MIT |
+| itoa | 1.0.18 | MIT OR Apache-2.0 | MIT |
+| lazy_static | 1.5.0 | MIT OR Apache-2.0 | MIT |
+| libc | 0.2.189 | MIT OR Apache-2.0 | MIT |
+| libloading | 0.8.9 | ISC | ISC — [LICENSES/libloading-ISC.txt](LICENSES/libloading-ISC.txt) |
+| memchr | 2.8.3 | Unlicense OR MIT | MIT |
+| memmap2 | 0.9.11 | MIT OR Apache-2.0 | MIT |
+| minimal-lexical | 0.2.1 | MIT / Apache-2.0 | MIT |
+| nom | 7.1.3 | MIT | MIT |
+| regex | 1.13.1 | MIT OR Apache-2.0 | MIT |
+| regex-automata | 0.4.18 | MIT OR Apache-2.0 | MIT |
+| regex-syntax | 0.8.11 | MIT OR Apache-2.0 | MIT |
+| ryu | 1.0.23 | Apache-2.0 OR BSL-1.0 | Apache-2.0 |
+| serde | 1.0.229 | MIT OR Apache-2.0 | MIT |
+| serde_core | 1.0.229 | MIT OR Apache-2.0 | MIT |
+| serde_json | 1.0.151 | MIT OR Apache-2.0 | MIT |
+| thiserror | 1.0.69 | MIT OR Apache-2.0 | MIT |
+| tinyvec | 1.12.0 | Zlib OR Apache-2.0 OR MIT | MIT |
+| tinyvec_macros | 0.1.1 | MIT OR Apache-2.0 OR Zlib | MIT |
+| unicode-normalization | 0.1.25 | MIT OR Apache-2.0 | MIT |
+| yada | 0.5.1 | MIT OR Apache-2.0 | MIT |
+| zmij | 1.0.23 | MIT | MIT |
+
+- MIT: each crate's own license text and copyright notice — [LICENSES/Rust-crates-MIT.txt](LICENSES/Rust-crates-MIT.txt). Apache-2.0 (ryu): [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt).
+- Build-time only crates (procedural macros `proc-macro2`, `quote`, `syn`, `serde_derive`, `thiserror-impl`, `unicode-ident`) and the Windows-only `windows-link` are not part of the SDK binary.
+
+## cJSON
+
+- Project: https://github.com/DaveGamble/cJSON
+- Used in: iOS SDK 2.4.0+ (statically linked into `DotPadFrameworks` as part of the braille engine)
+- License: MIT — [LICENSES/cJSON-MIT.txt](LICENSES/cJSON-MIT.txt)
+
+```
+Copyright (c) 2009-2017 Dave Gamble and cJSON contributors
+```
+
+## Unicode data
+
+- Used in: iOS SDK 2.4.0+ (compiled into the braille engine in `DotPadFrameworks`) — Unicode normalization (NFC) tables, Serbian normalization data, and the `kHangul` readings of the Unihan database for Korean Hanja
+- License: Unicode License v3 — [LICENSES/Unicode-3.0.txt](LICENSES/Unicode-3.0.txt)
+
+```
+Copyright © 1991-2026 Unicode, Inc.
+```
+
+## English hyphenation patterns
+
+- Used in: iOS SDK 2.4.0+ (compiled into the braille engine in `DotPadFrameworks`), for English braille line breaking
+- Source: `hyph_en_US.dic` (OpenOffice.org, Laszlo Nemeth), based on the plain TeX hyphenation table and the TUGboat exception log
+- License: BSD-style and TeX permissive notices — [LICENSES/Hyphenation-en-US.txt](LICENSES/Hyphenation-en-US.txt)
+
+```
+Copyright 2007 TeX Users Group.
 ```
 
 ## Microsoft Visual C++ Runtime

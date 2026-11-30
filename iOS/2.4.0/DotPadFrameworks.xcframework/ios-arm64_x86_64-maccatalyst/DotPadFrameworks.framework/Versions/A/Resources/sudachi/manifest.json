@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "version": "20260723",
+  "dictionary": {
+    "path": "system.dic.xz",
+    "algorithm": "xz",
+    "compressedBytes": 45211912,
+    "compressedSHA256": "a7fe04141934a0930f6a4c320839b83132af6c4369654e3bf0e2828f725c6d51",
+    "bytes": 217466039,
+    "sha256": "53fa281d11eef3769712fe1c3c892117338f9892bee6daf4dad51daa5281bb6f"
+  }
+}

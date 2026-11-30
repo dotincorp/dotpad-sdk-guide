@@ -4,12 +4,30 @@
   "supportedLanguages": "Swift, Object-C",
   "githubUrl": "https://github.com/dotincorp/dotpad-sdk-guide/tree/main/iOS",
   "product": {
-    "version": "v2.3.2",
-    "releaseDate": "2026-07-14",
-    "minimumOs": "iOS 15.0+",
-    "downloadUrl": "https://github.com/dotincorp/dotpad-sdk-guide/raw/refs/heads/main/iOS/2.3.2/download/ios-sdk-2.3.2.zip"
+    "version": "v2.4.0",
+    "releaseDate": "2026-11-30",
+    "minimumOs": "iOS 15.0+, macOS 13.0+",
+    "downloadUrl": "https://github.com/dotincorp/dotpad-sdk-guide/raw/refs/heads/main/iOS/2.4.0/download/ios-sdk-2.4.0.zip"
   },
   "releases": [
+    {
+      "version": "v2.4.0",
+      "date": "2026-11-30",
+      "minimumOs": "iOS 15.0+, macOS 13.0+",
+      "downloadUrl": "https://github.com/dotincorp/dotpad-sdk-guide/raw/refs/heads/main/iOS/2.4.0/download/ios-sdk-2.4.0.zip",
+      "details": [
+        { "type": "NEW", "text": "Added macOS support (Mac Catalyst and native macOS)" },
+        { "type": "NEW", "text": "Added USB connection on Mac: dotPadUsbScan, getUsbDevices, connectUsbDevice, isUsbConnect, dotPadUsbDisconnect" },
+        { "type": "IMPROVE", "text": "Separated liblouis from DotPadFrameworks into liblouis.xcframework" },
+        { "type": "NEW", "text": "Added iOS Simulator support" },
+        { "type": "NEW", "text": "Added Hindi, Marathi, Kannada, Tamil, Telugu and Malayalam braille" },
+        { "type": "IMPROVE", "text": "Changed the translation engine for Portuguese and Serbian from liblouis to the built-in Dot engine" },
+        { "type": "IMPROVE", "text": "Updated the built-in braille engine and liblouis (3.26.0 → 3.39.0)" },
+        { "type": "NEW", "text": "Added KeyCodes for all function key combinations, with and without the panning keys" },
+        { "type": "NEW", "text": "Added BrfDocumentReader for reading BRF / BRL files" },
+        { "type": "IMPROVE", "text": "Demo app now runs on Mac (Mac Catalyst) with USB connection" }
+      ]
+    },
     {
       "version": "v2.3.2",
       "date": "2026-07-14",

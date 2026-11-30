@@ -1,0 +1,4 @@
+framework module liblouis {
+    umbrella header "liblouis.h"
+    export *
+}

@@ -1,0 +1,19 @@
+American English hyphenation patterns (hyph_en_US.dic)
+
+hyph_en_US.dic
+  American English hyphenation patterns for OpenOffice.org
+  Version 2011-10-07
+  Conversion and modifications: Laszlo Nemeth
+  License: BSD-style.
+    "Unlimited copying, redistribution and modification of this
+     file is permitted with this copyright and license information."
+
+Source patterns: plain TeX hyphenation table (CTAN), hyphen.tex
+  "Unlimited copying and redistribution of this file are permitted
+   as long as this file is not modified."
+
+Hyphenation exceptions: TUGboat exception log
+  "Copyright 2007 TeX Users Group."
+  "You may freely use, modify and/or distribute this file."
+
+Library: Hunspell / Hyphen -- http://hunspell.sourceforge.net/
