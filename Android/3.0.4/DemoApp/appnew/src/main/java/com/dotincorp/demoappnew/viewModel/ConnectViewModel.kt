@@ -4,11 +4,15 @@ import android.Manifest
 import android.app.Application
 import android.content.Intent
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
+import android.widget.Toast
 import androidx.annotation.RequiresPermission
 import androidx.lifecycle.AndroidViewModel
 import com.dotincorp.sdk_v3.model.DataCodes
 import com.dotincorp.sdk_v3.model.DTMS
+import com.dotincorp.sdk_v3.model.DisconnectReason
 import com.dotincorp.sdk_v3.model.DotDevice
 import com.dotincorp.sdk_v3.model.DotDeviceMessage
 import com.dotincorp.sdk_v3.model.DotPadKey
@@ -70,6 +74,16 @@ class ConnectViewModel(application: Application) : AndroidViewModel(application)
                     }
                     DataCodes.Reconnecting ,
                     DataCodes.Disconnected -> {
+                        // 연결 해제 알림 — msg 로 원인 전달 (USER / USB_DETACHED / CONNECTION_LOST)
+                        if (dataCode == DataCodes.Disconnected) {
+                            val name = device.deviceName.ifEmpty { "DotPad" }
+                            showToast(when (msg) {
+                                DisconnectReason.USB_DETACHED -> "$name USB 연결이 끊어졌습니다."
+                                DisconnectReason.CONNECTION_LOST -> "$name 연결이 끊어졌습니다. (재연결 실패)"
+                                else -> "$name 연결을 해제했습니다."
+                            })
+                        }
+
                         // 연결 해제 시 저장된 데이터 정리
                         val current = brailleDataMap.value.toMutableMap()
                         current.remove(id)
@@ -124,6 +138,13 @@ class ConnectViewModel(application: Application) : AndroidViewModel(application)
 
         // D2 장비 재출력 세팅
         DotPadProcess.setAutoRefresh(true)
+    }
+
+    // 콜백은 백그라운드 스레드에서 올 수 있으므로 메인 스레드에서 토스트 표시
+    private fun showToast(message: String) {
+        Handler(Looper.getMainLooper()).post {
+            Toast.makeText(getApplication(), message, Toast.LENGTH_SHORT).show()
+        }
     }
 
     // 텍스트 데이터 갱신

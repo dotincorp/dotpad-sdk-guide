@@ -92,6 +92,32 @@ class AppApplication : Application() {
 
 Request runtime permissions for BLE on API 31+ (`BLUETOOTH_SCAN`, `BLUETOOTH_CONNECT`) and for older APIs (`BLUETOOTH`, `BLUETOOTH_ADMIN`, `ACCESS_FINE_LOCATION`).
 
+### 4. USB Permission (optional)
+
+To avoid the USB permission dialog every time a Dot Pad is connected, register your activity for `USB_DEVICE_ATTACHED` with a device filter. When the Dot Pad is plugged in and the user selects **Always** for your app, USB permission is granted automatically from then on.
+
+```xml
+<activity android:name=".MainActivity" android:launchMode="singleTop" ...>
+    <intent-filter>
+        <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+    </intent-filter>
+    <meta-data
+        android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+        android:resource="@xml/device_filter" />
+</activity>
+```
+
+**res/xml/device_filter.xml**
+
+```xml
+<resources>
+    <usb-device vendor-id="1027" product-id="24592" /> <!-- 0x0403:0x6010 — DotPad320A -->
+    <usb-device vendor-id="1027" product-id="24597" /> <!-- 0x0403:0x6015 — MTX234A -->
+</resources>
+```
+
+> Use `singleTop` (or a separate activity that only receives this intent) so that plugging in a device does not open a new screen on top of the current one. Keep requesting permission in code as a fallback (e.g. when the device was already connected before the app started).
+
 ---
 
 ## Basic Usage Flow
@@ -161,6 +187,8 @@ fun displayCompleteCallback(device: DotDevice?)     // requested output fully co
 >
 > `sendMessageCallback` is delivered for both BLE and USB (v3.0.4+; USB was not delivered before).
 >
+> `Disconnected` carries the disconnect reason in `msg` (v3.0.4+) — see [`DisconnectReason`](#disconnectreason-v304).
+>
 > `displayCompleteCallback` fires once all lines of the requested output have been displayed (including D2 auto re-display when enabled). It replaces polling `ResponseDisplayLineComplete`, which is handled inside the SDK and is not delivered to the app.
 
 > Panning Keys and Function Keys have different response structures; `dotKeyBinary` is provided separately for each.
@@ -175,7 +203,7 @@ fun displayCompleteCallback(device: DotDevice?)     // requested output fully co
 |---|---|
 | `Connected` | Device fully initialized and ready to use |
 | `ConnectedFail` | Connection attempt failed |
-| `Disconnected` | Connection closed |
+| `Disconnected` | Connection closed. `msg` contains the reason (`DisconnectReason`, v3.0.4+) |
 | `Reconnecting` | Reconnection attempt in progress |
 | `BoardInfo` | Board layout / capability info received |
 | `BleMacAddress` | BLE MAC address received |
@@ -189,6 +217,32 @@ fun displayCompleteCallback(device: DotDevice?)     // requested output fully co
 | `CommandNone` | Undefined command |
 | `CommandSendFail` | Command transmission failure |
 | `ConnectionStateChangeError` | GATT `onConnectionStateChange` error |
+
+### `DisconnectReason` (v3.0.4+)
+
+Delivered as `msg` of `DataCodes.Disconnected`.
+
+| Value | Description |
+|---|---|
+| `DisconnectReason.USER` | Disconnected by the app (`disconnect()`) |
+| `DisconnectReason.USB_DETACHED` | USB cable removed or USB communication lost (e.g. device turned off) |
+| `DisconnectReason.CONNECTION_LOST` | BLE connection lost and automatic reconnection failed |
+
+```kotlin
+override fun receivedMessageCallBackWithDevice(device: DotDevice, dataCode: DataCodes, msg: String) {
+    if (dataCode == DataCodes.Disconnected) {
+        when (msg) {
+            DisconnectReason.USB_DETACHED -> { /* USB removed */ }
+            DisconnectReason.CONNECTION_LOST -> { /* BLE lost */ }
+            else -> { /* disconnected by the app */ }
+        }
+    }
+}
+```
+
+> The SDK releases the connection before delivering `Disconnected`. To use the device again, call `connect()` again.
+>
+> Whether turning off the device is detected over USB depends on the device. If its USB interface stays powered while the device is off, no `Disconnected` is delivered.
 
 ### `KeyCodes`
 

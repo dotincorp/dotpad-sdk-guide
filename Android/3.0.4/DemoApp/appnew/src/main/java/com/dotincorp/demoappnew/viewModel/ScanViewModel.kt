@@ -60,7 +60,29 @@ class ScanViewModel(application: Application) : AndroidViewModel(application) {
     private val _isScanning = MutableStateFlow(false)
     val isScanning: StateFlow<Boolean> = _isScanning.asStateFlow()
 
+    // USB 기기 연결/분리 시 USB 목록 갱신
+    private val usbAttachReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (_connectionMode.value == ConnectionMode.USB) scanner.startUsbScan()
+        }
+    }
+
+    override fun onCleared() {
+        runCatching { getApplication<Application>().unregisterReceiver(usbAttachReceiver) }
+        super.onCleared()
+    }
+
     init {
+        val filter = IntentFilter().apply {
+            addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED)
+            addAction(UsbManager.ACTION_USB_DEVICE_DETACHED)
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            application.registerReceiver(usbAttachReceiver, filter, Context.RECEIVER_EXPORTED)
+        } else {
+            application.registerReceiver(usbAttachReceiver, filter)
+        }
+
         // 스캔 리스너 등록
         scanner.listener = object : DotPadSearchListener {
             @RequiresPermission(Manifest.permission.BLUETOOTH_CONNECT)

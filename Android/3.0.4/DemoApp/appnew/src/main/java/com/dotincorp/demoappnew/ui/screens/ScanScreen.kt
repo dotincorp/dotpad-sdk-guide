@@ -37,6 +37,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.layout.Box
 import com.dotincorp.demoappnew.viewModel.ScanViewModel
+import com.dotincorp.demoappnew.viewModel.ConnectViewModel
 
 enum class ScanControlButton{
     BleViewMode, USBViewMode, StartScan, ConnectView//, BrailleView
@@ -48,6 +49,9 @@ fun ScanScreen(onTabChange: (Int) -> Unit, viewModel: ScanViewModel = viewModel(
     val isScanning by viewModel.isScanning.collectAsStateWithLifecycle()
     val scannedValues by viewModel.scannedValues.collectAsStateWithLifecycle()
     val errorMessage by viewModel.errorMessage.collectAsStateWithLifecycle()
+    // 실제 연결된 기기 (연결·해제 콜백으로 갱신) — 목록의 '연결됨' 표시 기준
+    val connectedDevices by viewModel<ConnectViewModel>().connectedDevices.collectAsStateWithLifecycle()
+    val connectedIds = connectedDevices.map { it.deviceIdentifier }.toSet()
 
     // 오류 메시지 다이얼로그 표시
     if (errorMessage.isNotEmpty()) {
@@ -102,6 +106,7 @@ fun ScanScreen(onTabChange: (Int) -> Unit, viewModel: ScanViewModel = viewModel(
         // 스캔된 값을 보여주는 카드 영역
         ScannedValuesCard(
             scannedValues = scannedValues,
+            connectedIds = connectedIds,
             modifier = Modifier.weight(1f),
             viewModel = viewModel
         )
@@ -221,6 +226,7 @@ fun ScanControlButtons(
 @Composable
 fun ScannedValuesCard(
     scannedValues: List<ScannedDevice>,
+    connectedIds: Set<String>,
     modifier: Modifier = Modifier,
     viewModel: ScanViewModel
 ) {
@@ -247,7 +253,7 @@ fun ScannedValuesCard(
                 }
             } else {
                 items(scannedValues, key = { it.identifier }) { device ->
-                    val isConnect = device.isConnect
+                    val isConnect = device.identifier in connectedIds
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(4.dp),

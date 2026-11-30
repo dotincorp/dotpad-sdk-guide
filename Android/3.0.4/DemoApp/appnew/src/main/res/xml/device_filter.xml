@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DotPad 기기의 USB 시리얼 칩 (vendor-id / product-id 는 10진수) -->
+<resources>
+    <usb-device vendor-id="1027" product-id="24592" /> <!-- 0x0403:0x6010 FTDI FT2232 (Dual RS232) — DotPad320A -->
+    <usb-device vendor-id="1027" product-id="24597" /> <!-- 0x0403:0x6015 FTDI FT230X — MTX234A -->
+</resources>

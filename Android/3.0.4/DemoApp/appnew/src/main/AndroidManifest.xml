@@ -26,12 +26,22 @@
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
+            android:launchMode="singleTop"
             android:theme="@style/Theme.DemoApp">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+            <!-- USB 기기 연결 시 이 앱으로 열기 — 사용자가 '항상'을 선택하면 이후 USB 권한이 자동 부여되어
+                 연결할 때마다 권한 요청 창이 뜨지 않는다 (DotPad 의 USB 시리얼 칩 목록: res/xml/device_filter.xml) -->
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/device_filter" />
         </activity>
     </application>
 

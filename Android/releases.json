@@ -21,7 +21,9 @@
         { "type": "IMPROVE", "text": "Display output no longer stops when device responses are lost in unstable BLE environments" },
         { "type": "FIX", "text": "Fixed the app crashing when a USB connection fails; a connection failure is now reported instead" },
         { "type": "NEW", "text": "Added displayCompleteCallback, called when the requested display output has completed" },
-        { "type": "IMPROVE", "text": "sendMessageCallback is now also delivered for USB connections" }
+        { "type": "IMPROVE", "text": "sendMessageCallback is now also delivered for USB connections" },
+        { "type": "NEW", "text": "USB disconnection (cable removal or device power-off) is now detected and reported through Disconnected" },
+        { "type": "NEW", "text": "Added DisconnectReason: Disconnected now reports why the connection was closed (USER / USB_DETACHED / CONNECTION_LOST)" }
       ]
     },
     {

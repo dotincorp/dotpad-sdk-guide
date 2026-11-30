@@ -25,6 +25,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.dotincorp.demoappnew.viewModel.ConnectViewModel
 import com.dotincorp.demoappnew.ui.screens.ConnectScreen
 import com.dotincorp.demoappnew.ui.screens.ScanScreen
 
@@ -54,6 +56,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             // 탭 상태 관리
             var currentTab by remember { mutableIntStateOf(0) } // 0: 스캔 목록, 1: 연결된 디바이스
+            // SDK 콜백은 ConnectViewModel 이 등록하므로 시작 시 생성 (스캔 화면에서 연결·해제해도 상태가 갱신되도록)
+            viewModel<ConnectViewModel>()
 
             DemoAppTheme {
                 Scaffold(
