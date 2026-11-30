@@ -4,12 +4,26 @@
   "supportedLanguages": "Kotlin, Java",
   "githubUrl": "https://github.com/dotincorp/dotpad-sdk-guide/tree/main/Android",
   "product": {
-    "version": "v3.0.3",
-    "releaseDate": "2026-08-05",
+    "version": "v3.0.4",
+    "releaseDate": "2026-11-30",
     "minimumOs": "Android 8.0 (API 26)+",
-    "downloadUrl": "https://github.com/dotincorp/dotpad-sdk-guide/raw/refs/heads/main/Android/3.0.3/download/android-sdk-3.0.3.zip"
+    "downloadUrl": "https://github.com/dotincorp/dotpad-sdk-guide/raw/refs/heads/main/Android/3.0.4/download/android-sdk-3.0.4.zip"
   },
   "releases": [
+    {
+      "version": "v3.0.4",
+      "date": "2026-11-30",
+      "minimumOs": "Android 8.0 (API 26)+",
+      "downloadUrl": "https://github.com/dotincorp/dotpad-sdk-guide/raw/refs/heads/main/Android/3.0.4/download/android-sdk-3.0.4.zip",
+      "details": [
+        { "type": "NEW", "text": "Added support for the MTX234A device" },
+        { "type": "IMPROVE", "text": "Improved display output speed and reliability for consecutive display requests" },
+        { "type": "IMPROVE", "text": "Display output no longer stops when device responses are lost in unstable BLE environments" },
+        { "type": "FIX", "text": "Fixed the app crashing when a USB connection fails; a connection failure is now reported instead" },
+        { "type": "NEW", "text": "Added displayCompleteCallback, called when the requested display output has completed" },
+        { "type": "IMPROVE", "text": "sendMessageCallback is now also delivered for USB connections" }
+      ]
+    },
     {
       "version": "v3.0.3",
       "date": "2026-08-05",
